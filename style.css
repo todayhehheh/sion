@@ -1,0 +1,222 @@
+/* 
+   시원한 시언이 선풍기 - Retro Image Style 
+   이미지 속 선풍기를 그대로 재현
+*/
+
+:root {
+    --fan-white: #FFFFFF;
+    --fan-blue: #3B82F6;
+    --fan-silver: #D1D5DB;
+    --fan-base-blue: #93C5FD;
+    --app-height: 100dvh;
+}
+
+body {
+    height: var(--app-height);
+    background: #f0f2f5;
+    color: #1e293b;
+    font-family: 'Pretendard', sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin: 0;
+}
+
+/* 1. 제목 (시원한 시언이 선풍기) */
+header {
+    height: 12dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 15px;
+}
+
+header h1 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #1d4ed8;
+    text-shadow: 2px 2px 0px rgba(255,255,255,1), 4px 4px 0px rgba(59,130,246,0.2);
+}
+
+/* 2. 선풍기 본체 (이미지 재현) */
+main {
+    height: 65dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#fan-station {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 헤드 & 크롬 와이어 망 */
+#fan-head {
+    width: min(70vw, 38dvh);
+    height: min(70vw, 38dvh);
+    background: #fff;
+    border: 6px solid var(--fan-silver);
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+#fan-head::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* 촘촘한 와이어망 질감 */
+    background-image: 
+        repeating-radial-gradient(circle, transparent 0, transparent 4px, #cbd5e1 5px),
+        repeating-conic-gradient(from 0deg, transparent 0deg, transparent 8deg, #e2e8f0 9deg);
+    border-radius: 50%;
+    z-index: 10;
+    opacity: 0.8;
+}
+
+/* 5엽 푸른색 투명 날개 */
+#fan-blades {
+    width: 92%;
+    height: 92%;
+    position: relative;
+    animation: fan-spin 0s linear infinite;
+}
+
+.blade {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 25%;
+    height: 48%;
+    background: rgba(59, 130, 246, 0.6); /* 투명한 파란색 */
+    border-radius: 50% 50% 20% 20%;
+    transform-origin: bottom center;
+    box-shadow: inset 0 0 15px rgba(255,255,255,0.3);
+}
+
+/* 5개의 날개 배치 */
+.b1 { transform: translate(-50%, -100%) rotate(0deg); }
+.b2 { transform: translate(-50%, -100%) rotate(72deg); }
+.b3 { transform: translate(-50%, -100%) rotate(144deg); }
+.b4 { transform: translate(-50%, -100%) rotate(216deg); }
+.b5 { transform: translate(-50%, -100%) rotate(288deg); }
+
+#fan-center {
+    position: absolute;
+    width: 22%;
+    height: 22%;
+    background: radial-gradient(circle, #fff, #94a3b8);
+    border: 4px solid var(--fan-silver);
+    border-radius: 50%;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 중앙 레드 로고 */
+#fan-center::before {
+    content: '⚡';
+    font-size: 12px;
+    width: 18px;
+    height: 18px;
+    background: #ef4444;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#fan-neck {
+    width: 24px;
+    height: 10dvh;
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    margin-top: -2px;
+}
+
+/* 이미지 속 화이트 & 블루 베이스 */
+#fan-base {
+    width: 220px;
+    height: 80px;
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 40px 40px 20px 20px;
+    margin-top: -10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+#base-panel {
+    width: 160px;
+    height: 45px;
+    background: var(--fan-base-blue);
+    border-radius: 10px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* 동그란 물리 버튼 */
+.fan-btn {
+    width: 28px;
+    height: 28px;
+    background: #cbd5e1;
+    border: 2px solid #94a3b8;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 900;
+    color: #334155;
+    transition: all 0.1s;
+}
+
+.fan-btn:active, .fan-btn.active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #64748b;
+    background: #f8fafc;
+}
+
+@keyframes fan-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 바람 글자 가독성 (진한 파랑 테두리) */
+.breeze-text {
+    position: fixed;
+    z-index: 100;
+    font-weight: 900;
+    color: #fff;
+    font-size: 1.5rem;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    -webkit-text-stroke: 5px #1e40af;
+    paint-order: stroke fill;
+}
+
+.shake-active #fan-station {
+    animation: rattle 0.05s infinite;
+}
+
+@keyframes rattle {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(1px, 1px); }
+}
